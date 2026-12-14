@@ -233,7 +233,7 @@
   </div>
 
   <script>
-    const PROXY_URL = "https://Selapian--2f58e6388fb311f1b0781607ee4eb77e.web.val.run?count=1";
+    const PROXY_URL = "https://qrngproxy.vercel.app/api/proxy?length=1";
 
     const ANSWERS = [
       "It is certain", "Decidedly so", "Without a doubt", "Yes definitely",
@@ -254,9 +254,10 @@
       
       // Explicitly extract from data.number array
       if (data){
-        const rawByte = Number(data.number);
-        const index = rawByte % ANSWERS.length;
-        return { index, rawByte };
+        const rawHex = data.qrn;
+        const randomInteger = parseInt(rawHex, 16)
+        const index = randomInteger % ANSWERS.length;
+        return { index, rawHex };
       }
       
       throw new Error("Invalid payload: missing data.number array");
